@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test("screen reader - accessible name quality check", async ({ page }) => {
-  await page.goto("https://the-internet.herokuapp.com/accessibility_issues");
+  await page.goto("/accessibility_issues");
 
   // Check all buttons have non-empty accessible names
   const buttons = page.getByRole("button");

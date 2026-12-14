@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("focus management - focus visible on all interactive elements", async ({
   page,
 }) => {
-  await page.goto("https://the-internet.herokuapp.com/accessibility_issues");
+  await page.goto("/accessibility_issues");
 
   const interactiveSelectors = [
     "#search-input",

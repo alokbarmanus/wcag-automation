@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test("keyboard navigation - full tab order", async ({ page }) => {
-  await page.goto("https://the-internet.herokuapp.com/accessibility_issues");
+  await page.goto("/accessibility_issues");
 
   // Tab 1 - Skip to content button
   await page.keyboard.press("Tab");
@@ -45,7 +45,7 @@ test("keyboard navigation - full tab order", async ({ page }) => {
 });
 
 test("keyboard navigation - skip link and reverse", async ({ page }) => {
-  await page.goto("https://the-internet.herokuapp.com/accessibility_issues");
+  await page.goto("/accessibility_issues");
 
   // Tab 1 - Skip to content - activate it
   await page.keyboard.press("Tab");

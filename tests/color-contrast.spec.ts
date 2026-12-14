@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 test("color contrast - WCAG 1.4.3 compliance", async ({ page }) => {
-  await page.goto("https://the-internet.herokuapp.com/accessibility_issues");
+  await page.goto("/accessibility_issues");
 
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2aa", "wcag21aa"])
@@ -24,5 +24,14 @@ test("color contrast - WCAG 1.4.3 compliance", async ({ page }) => {
     console.log("\nNo contrast violations found.");
   }
 
+  expect(results.violations).toHaveLength(0);
+});
+
+test("color contrast - homepage", async ({ page }) => {
+  await page.goto("/");
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2aa", "wcag21aa"])
+    .withRules(["color-contrast"])
+    .analyze();
   expect(results.violations).toHaveLength(0);
 });
